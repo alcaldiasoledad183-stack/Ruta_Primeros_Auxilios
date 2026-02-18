@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruta de Primeros Auxilios Psicológicos · Pausa y Apoyo</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #f2f5fc 0%, #e6eefa 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.05"><path fill="%23336699" d="M45.3,87.2c-2.5,3.1-3.9,7-3.9,11.2c0,9.9,8.1,18,18,18c4.2,0,8.1-1.4,11.2-3.9c2.6,5.1,8,8.6,14.3,8.6 c8.8,0,16-7.2,16-16c0-6.3-3.5-11.7-8.6-14.3c2.5-3.1,3.9-7,3.9-11.2c0-9.9-8.1-18-18-18c-4.2,0-8.1,1.4-11.2,3.9 c-2.6-5.1-8-8.6-14.3-8.6c-8.8,0-16,7.2-16,16C36.7,79.2,40.2,84.6,45.3,87.2z"/></svg>');
+      background-repeat: repeat;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .infografia {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 40, 80, 0.25), 0 8px 20px -8px rgba(0, 70, 150, 0.15);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      position: relative;
+      z-index: 2;
+    }
+
+    .header {
+      background: linear-gradient(125deg, #0b4a7c, #1d6fa5);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::after {
+      content: "🧠";
+      font-size: 8rem;
+      opacity: 0.06;
+      position: absolute;
+      bottom: -20px;
+      right: -10px;
+      transform: rotate(10deg);
+      pointer-events: none;
+    }
+
+    .header h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 5px rgba(0,20,30,0.3);
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+      background: rgba(255,255,255,0.15);
+      display: inline-block;
+      padding: 0.4rem 1.5rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      font-weight: 400;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .seccion {
+      padding: 2.5rem 2.5rem;
+      border-bottom: 1px solid rgba(0,80,130,0.1);
+    }
+
+    .seccion h2 {
+      font-size: 1.8rem;
+      font-weight: 550;
+      color: #0b4a7c;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-left: 7px solid #1d6fa5;
+      padding-left: 1.2rem;
+    }
+
+    .seccion h2 i {
+      color: #1d6fa5;
+      font-size: 1.8rem;
+    }
+
+    /* estados emocionales */
+    .emociones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    .estado {
+      flex: 1 1 220px;
+      min-width: 180px;
+      padding: 2rem 1rem 1.5rem;
+      border-radius: 2rem;
+      text-align: center;
+      font-weight: 500;
+      font-size: 1.4rem;
+      box-shadow: 0 16px 30px -10px rgba(0,60,100,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      position: relative;
+    }
+
+    .estado:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 35px -8px rgba(0,80,130,0.3);
+    }
+
+    .estado span {
+      font-size: 3.2rem;
+      line-height: 1;
+      filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.1));
+    }
+
+    .estado .mensaje-estado {
+      font-size: 0.95rem;
+      font-weight: 400;
+      background: rgba(255,255,255,0.7);
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      max-width: 200px;
+      margin-top: 0.3rem;
+      backdrop-filter: blur(2px);
+      color: #1a2e3f;
+      display: none; /* oculto por defecto */
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    .verde {
+      background: linear-gradient(145deg, #b0e6c5, #8fdfb0);
+      color: #0a4724;
+    }
+    .amarillo {
+      background: linear-gradient(145deg, #ffecb3, #ffe082);
+      color: #5e4500;
+    }
+    .rojo {
+      background: linear-gradient(145deg, #ffb3b3, #ff9494);
+      color: #630000;
+    }
+
+    /* botón de información (desplegar) */
+    .info-btn {
+      background: rgba(255,255,255,0.4);
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem;
+      color: #0b4a7c;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.5);
+      margin-top: 0.5rem;
+    }
+
+    .info-btn:hover {
+      background: rgba(255,255,255,0.8);
+      transform: scale(1.1);
+    }
+
+    .info-btn i {
+      font-size: 1rem;
+      background: transparent;
+    }
+
+    /* líneas de apoyo */
+    .lineas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      padding: 1.6rem 1.5rem 1.5rem;
+      border-radius: 1.8rem;
+      box-shadow: 0 10px 18px -8px rgba(0,45,80,0.1);
+      border: 1px solid rgba(0,110,190,0.15);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(4px);
+      position: relative;
+    }
+
+    .card:hover {
+      transform: scale(1.02) translateY(-3px);
+      box-shadow: 0 20px 28px -12px #0b4a7c4d;
+      border-color: #1d6fa580;
+      background: rgba(255,255,255,0.95);
+    }
+
+    .card i {
+      font-size: 1.9rem;
+      color: #1d6fa5;
+      margin-bottom: 0.75rem;
+      background: #e2effb;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+    }
+
+    .card strong {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0b4a7c;
+      margin-bottom: 0.6rem;
+    }
+
+    .card .telefono {
+      font-size: 1.25rem;
+      font-weight: 550;
+      background: #f2f9ff;
+      padding: 0.6rem 1rem;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #0b4a7c;
+      border: 1px dashed #8cb9df;
+      margin: 0.5rem 0 0.3rem;
+      pointer-events: auto; /* para que se pueda copiar */
+    }
+
+    .card .telefono i {
+      font-size: 1.1rem;
+      background: none;
+      width: auto;
+      height: auto;
+      margin: 0;
+      color: #176b9c;
+    }
+
+    .mensaje-card {
+      font-size: 0.9rem;
+      background: #ecf5fd;
+      padding: 0.6rem 0.9rem;
+      border-radius: 30px;
+      color: #0b4a7c;
+      margin-top: 0.8rem;
+      border-left: 3px solid #1d6fa5;
+      font-style: italic;
+      line-height: 1.4;
+      display: none; /* oculto inicialmente */
+    }
+
+    /* botón dentro de cada card */
+    .card .info-btn {
+      align-self: flex-end;
+      margin-top: 0.2rem;
+      margin-bottom: 0.2rem;
+      background: #e2effb;
+      border: 1px solid #aac9e9;
+    }
+
+    .principios {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 0.8rem;
+    }
+
+    .principio {
+      background: #ecf5fd;
+      border-radius: 60px;
+      padding: 0.8rem 2rem 0.8rem 1.5rem;
+      font-weight: 550;
+      color: #0d4d7c;
+      box-shadow: 0 5px 12px rgba(28,85,138,0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.2rem;
+      border: 1px solid white;
+      transition: 0.15s;
+    }
+
+    .principio i {
+      font-size: 1.5rem;
+      color: #176b9c;
+    }
+
+    .footer {
+      background: #0b4a7c;
+      color: rgba(255,255,255,0.9);
+      padding: 2rem 2rem;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      border-top: 2px solid #3980b9;
+    }
+
+    .footer i {
+      font-size: 2rem;
+      opacity: 0.8;
+      color: #f9e98b;
+    }
+
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.8rem; }
+      .seccion { padding: 2rem 1.2rem; }
+      .estado { font-size: 1.2rem; }
+      .card .telefono { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="infografia">
+
+    <div class="header">
+      <h1>🧘 Ruta de Primeros Auxilios Psicológicos (PAP)</h1>
+      <p>Programa Pausa y Apoyo – Apoyo emocional inmediato, humano y confidencial</p>
+    </div>
+
+    <!-- ESTADOS EMOCIONALES con botón para desplegar mensaje -->
+    <div class="seccion">
+      <h2><i class="fas fa-heart-circle-plus"></i> Identificación del estado emocional</h2>
+      <div class="emociones">
+        <div class="estado verde" id="estado-verde">
+          <span>🟢</span> Estable
+          <button class="info-btn" onclick="toggleMensaje('msg-verde')"><i class="fas fa-info-circle"></i></button>
+          <div id="msg-verde" class="mensaje-estado">Sigue con tus rutinas de autocuidado. Todo va bien, pero no olvides hacer pausas.</div>
+        </div>
+        <div class="estado amarillo" id="estado-amarillo">
+          <span>🟡</span> Saturación
+          <button class="info-btn" onclick="toggleMensaje('msg-amarillo')"><i class="fas fa-info-circle"></i></button>
+          <div id="msg-amarillo" class="mensaje-estado">Haz una pausa consciente. Hablar con alguien puede aliviar la carga.</div>
+        </div>
+        <div class="estado rojo" id="estado-rojo">
+          <span>🔴</span> Crisis
+          <button class="info-btn" onclick="toggleMensaje('msg-rojo')"><i class="fas fa-info-circle"></i></button>
+          <div id="msg-rojo" class="mensaje-estado">Respira hondo y pide ayuda.</div>
+        </div>
+      </div>
+      <p style="margin-top: 1.8rem; font-style: italic; color: #2b5876; background: #ebf3fa; padding: 1rem 1.5rem; border-radius: 50px;">
+        <i class="fas fa-circle-info" style="margin-right: 0.5rem;"></i>Reconoce tu emoción sin juzgar. Haz clic en el botón <i class="fas fa-info-circle"></i> para ver una sugerencia.
+      </p>
+    </div>
+
+    <!-- LÍNEAS DE APOYO con botón para desplegar mensaje -->
+    <div class="seccion">
+      <h2><i class="fas fa-phone-volume"></i> Líneas de apoyo disponibles</h2>
+      <div class="lineas">
+
+        <div class="card" id="card-interno">
+          <i class="fas fa-building"></i><strong>Canal interno</strong>
+          <div>Atención confidencial a través de Talento Humano</div>
+          <button class="info-btn" onclick="toggleMensaje('msg-interno')"><i class="fas fa-info-circle"></i></button>
+          <div id="msg-interno" class="mensaje-card">💬 «Estamos aquí para escucharte sin juzgar.»</div>
+        </div>
+
+        <div class="card" id="card-sura">
+          <i class="fas fa-hospital"></i><strong>EPS SURA</strong>
+          <div class="telefono"><i class="fas fa-mobile-alt"></i> 315 275 7888</div>
+          <button class="info-btn" onclick="toggleMensaje('msg-sura')"><i class="fas fa-info-circle"></i></button>
+          <div id="msg-sura" class="mensaje-card">🫂 «Llámanos, tu bienestar es prioridad.»</div>
+        </div>
+
+        <div class="card" id="card-sanitas">
+          <i class="fas fa-ambulance"></i><strong>Sanitas EPS</strong>
+          <div class="telefono"><i class="fas fa-mobile-alt"></i> 317 621 8394</div>
+          <button class="info-btn" onclick="toggleMensaje('msg-sanitas')"><i class="fas fa-info-circle"></i></button>
+          <div id="msg-sanitas" class="mensaje-card">🌟 «Apoyo profesional cuando más lo necesitas.»</div>
+        </div>
+
+        <div class="card" id="card-nueva">
+          <i class="fas fa-clinic-medical"></i><strong>Nueva EPS</strong>
+          <div class="telefono"><i class="fas fa-phone-alt"></i> (605) 339 9999</div>
+          <button class="info-btn" onclick="toggleMensaje('msg-nueva')"><i class="fas fa-info-circle"></i></button>
+          <div id="msg-nueva" class="mensaje-card">📞 «Línea abierta para escucharte siempre.»</div>
+        </div>
+
+        <div class="card" id="card-coosalud">
+          <i class="fas fa-hand-holding-heart"></i><strong>Coosalud EPS</strong>
+          <div class="telefono"><i class="fas fa-phone-alt"></i> 01 8000 51 5611</div>
+          <button class="info-btn" onclick="toggleMensaje('msg-coosalud')"><i class="fas fa-info-circle"></i></button>
+          <div id="msg-coosalud" class="mensaje-card">🤝 «No estás solo, estamos contigo.»</div>
+        </div>
+
+        <div class="card" id="card-cajacopi">
+          <i class="fas fa-heartbeat"></i><strong>Cajacopi EPS</strong>
+          <div class="telefono"><i class="fas fa-phone-alt"></i> 01 8000 111 446</div>
+          <button class="info-btn" onclick="toggleMensaje('msg-cajacopi')"><i class="fas fa-info-circle"></i></button>
+          <div id="msg-cajacopi" class="mensaje-card">💙 «Tu salud emocional es importante.»</div>
+        </div>
+
+        <div class="card" id="card-mutual">
+          <i class="fas fa-hands-helping"></i><strong>Mutual SER EPS</strong>
+          <div class="telefono"><i class="fas fa-phone-alt"></i> 01 8000 11 68 82<br><i class="fas fa-hashtag"></i> #603</div>
+          <button class="info-btn" onclick="toggleMensaje('msg-mutual')"><i class="fas fa-info-circle"></i></button>
+          <div id="msg-mutual" class="mensaje-card">🌈 «Llámanos, queremos ayudarte.»</div>
+        </div>
+
+        <div class="card" id="card-soledad">
+          <i class="fas fa-city"></i><strong>Línea municipal Soledad</strong>
+          <div class="telefono"><i class="fas fa-mobile-alt"></i> 324 291 9002</div>
+          <button class="info-btn" onclick="toggleMensaje('msg-soledad')"><i class="fas fa-info-circle"></i></button>
+          <div id="msg-soledad" class="mensaje-card">🏡 «Apoyo cercano en tu municipio.»</div>
+        </div>
+      </div>
+      <hr>
+      <div style="background: #e4f0fa; border-radius: 40px; padding: 1rem 1.8rem; display: inline-block;">
+        <i class="fas fa-clock" style="color:#0b4a7c; margin-right: 0.4rem;"></i> 
+        <span style="font-weight:450;">Llamada gratuita desde cualquier operador, disponible 24/7 (excepto líneas municipales sujetas a horario).</span>
+      </div>
+    </div>
+
+    <!-- PRINCIPIOS DEL SERVICIO -->
+    <div class="seccion">
+      <h2><i class="fas fa-hand-sparkles"></i> Principios del servicio</h2>
+      <div class="principios">
+        <div class="principio"><i class="fas fa-lock"></i> Confidencialidad</div>
+        <div class="principio"><i class="fas fa-ear-listen"></i> Escucha respetuosa</div>
+        <div class="principio"><i class="fas fa-compass"></i> Orientación oportuna</div>
+        <div class="principio"><i class="fas fa-heart"></i> Acompañamiento humano</div>
+      </div>
+      <div style="margin-top: 2rem; background: #d9eafc; border-radius: 3rem; padding: 1rem 2rem; color: #0b4a7c;">
+        <i class="fas fa-feather" style="margin-right: 0.8rem;"></i> Sin juzgar, sin apuro. Estamos para escucharte.
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <i class="fas fa-leaf"></i>
+      <span>El bienestar emocional es fundamental. Solicitar apoyo es una acción responsable de autocuidado.</span>
+      <i class="fas fa-heart" style="color: #ffcf8a;"></i>
+    </div>
+  </div>
+
+  <!-- Función para desplegar/ocultar mensajes -->
+  <script>
+    function toggleMensaje(id) {
+      var elemento = document.getElementById(id);
+      if (elemento.style.display === 'none' || elemento.style.display === '') {
+        elemento.style.display = 'block';
+      } else {
+        elemento.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
